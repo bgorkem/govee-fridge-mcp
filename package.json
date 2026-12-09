@@ -1,0 +1,32 @@
+{
+  "name": "govee-fridge-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MCP server that reads a Govee H5179 fridge thermometer through the official Govee cloud API.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "bin": {
+    "govee-fridge-mcp": "./dist/index.js",
+    "govee-fridge-check": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "check": "node dist/cli.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "^2.0.0",
+    "@modelcontextprotocol/server": "^2.0.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  }
+}
