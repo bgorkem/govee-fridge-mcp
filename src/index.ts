@@ -9,7 +9,8 @@ import { FridgeService, startPoller } from './service.js';
 
 const HELP = `govee-fridge-mcp
 
-Reads a Govee H5179 thermometer through the official cloud API.
+Reads Govee thermometers on the official cloud API. Any device that
+reports sensorTemperature can be selected. The safe band defaults to a fridge.
 
   node dist/index.js          MCP server on stdio
   node dist/index.js --http   MCP server on http://127.0.0.1:$GOVEE_HTTP_PORT/mcp

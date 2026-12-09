@@ -34,7 +34,7 @@ export function buildMcpServer(service: FridgeService): McpServer {
     {
       title: 'List thermometers',
       description:
-        'List Govee devices on this account that report temperature, including the H5179 fridge thermometer. Returns name, sku, and device id.',
+        'List every Govee device on this account that reports sensorTemperature. Works for the H5179 and any other thermometer the official cloud API returns. Each entry has name, sku, and device id.',
       inputSchema: z.object({}),
     },
     async () => {
@@ -49,9 +49,9 @@ export function buildMcpServer(service: FridgeService): McpServer {
   server.registerTool(
     'get_fridge_status',
     {
-      title: 'Fridge status',
+      title: 'Thermometer status',
       description:
-        'Read the fridge thermometer. Returns Celsius, Fahrenheit, humidity, online state, when the reading was fetched, and a verdict: ok, cold, warm, offline, or unavailable. ok means the temperature is inside the configured band, which defaults to 0–5°C.',
+        'Read one Govee thermometer from the official cloud API. Omit deviceId and deviceName to use the only thermometer, or the device named by GOVEE_DEVICE_ID or GOVEE_DEVICE_NAME. Returns Celsius, Fahrenheit, humidity, online state, when the reading was fetched, and a verdict: ok, cold, warm, offline, or unavailable. ok means the temperature is inside the configured band, which defaults to 0–5°C.',
       inputSchema: z.object(deviceFields),
     },
     async (args) => {
@@ -66,9 +66,9 @@ export function buildMcpServer(service: FridgeService): McpServer {
   server.registerTool(
     'get_reading_history',
     {
-      title: 'Fridge history',
+      title: 'Thermometer history',
       description:
-        'Return fridge readings this server has stored, newest first. hours limits how far back to look and defaults to 24.',
+        'Return readings this server has stored for one Govee thermometer, newest first. The device is chosen the same way as get_fridge_status. hours limits how far back to look and defaults to 24.',
       inputSchema: z.object({
         ...deviceFields,
         hours: z.number().int().min(1).max(8760).optional(),
@@ -88,8 +88,8 @@ export function buildMcpServer(service: FridgeService): McpServer {
     'fridge-latest',
     'govee://fridge/latest',
     {
-      title: 'Latest fridge reading',
-      description: 'The latest fridge temperature, humidity, and verdict as JSON.',
+      title: 'Latest thermometer reading',
+      description: 'The latest temperature, humidity, and verdict for the configured Govee thermometer, as JSON.',
       mimeType: 'application/json',
     },
     async (uri) => {

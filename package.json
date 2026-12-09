@@ -2,7 +2,7 @@
   "name": "govee-fridge-mcp",
   "version": "1.0.0",
   "private": true,
-  "description": "MCP server that reads a Govee H5179 fridge thermometer through the official Govee cloud API.",
+  "description": "MCP server that reads Govee thermometers through the official Govee cloud API.",
   "type": "module",
   "engines": {
     "node": ">=22.13"

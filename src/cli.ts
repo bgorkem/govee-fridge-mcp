@@ -23,7 +23,7 @@ function format(status: FridgeStatus): string {
 
 async function main(): Promise<void> {
   if (process.argv.includes('--help') || process.argv.includes('-h')) {
-    console.log('Print one fridge reading. Exits 0 when the verdict is ok, 1 otherwise, 2 on configuration or request failure.\n\nRequires GOVEE_API_KEY.');
+    console.log('Print one thermometer reading. Uses the only sensorTemperature device, or GOVEE_DEVICE_ID / GOVEE_DEVICE_NAME when there are several. Exits 0 when the verdict is ok, 1 otherwise, 2 on configuration or request failure.\n\nRequires GOVEE_API_KEY.');
     return;
   }
   const config = loadConfig(process.env);
