@@ -32,28 +32,28 @@ When the account has one thermometer, that device is the one the tools read. Wit
 
 Node.js 22.13 or newer.
 
-```bash
-npm install
-npm test
-node dist/cli.js
-```
-
-`node dist/cli.js` prints one reading and exits 0 when the verdict is `ok`. Any other verdict exits 1. A missing key or a failed request exits 2. A cron job can use that.
+### From npm
 
 ```bash
-node dist/index.js
+npx -y govee-fridge-mcp
 ```
 
-That starts the MCP server on stdio and polls Govee every 10 minutes. Each reading that includes a temperature is appended to `data/readings.sqlite`. The API key is not written there. The directory is created with permissions limited to the current user. Node may print one stderr line that its built-in SQLite module is experimental. That line is a log, not an MCP message, and the readings are still stored.
+That starts the MCP server on stdio. One reading, without leaving the server running:
 
-Cursor can launch it from MCP settings:
+```bash
+npx -y --package govee-fridge-mcp govee-fridge-check
+```
+
+The check command exits 0 when the verdict is `ok`, 1 for any other verdict, and 2 when the key is missing or the request fails.
+
+Cursor can launch the published package:
 
 ```json
 {
   "mcpServers": {
     "govee-fridge": {
-      "command": "node",
-      "args": ["/absolute/path/to/govee-fridge-mcp/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "govee-fridge-mcp"],
       "env": {
         "GOVEE_API_KEY": "the-key-from-the-email"
       }
@@ -61,6 +61,19 @@ Cursor can launch it from MCP settings:
   }
 }
 ```
+
+### From a checkout
+
+```bash
+npm install
+npm test
+node dist/cli.js
+node dist/index.js
+```
+
+`node dist/cli.js` is the same one-shot check. `node dist/index.js` is the stdio server. Either way, a long-running server polls Govee every 10 minutes. Each reading that includes a temperature is appended to `data/readings.sqlite`. The API key is not written there. The directory is created with permissions limited to the current user. Node may print one stderr line that its built-in SQLite module is experimental. That line is a log, not an MCP message, and the readings are still stored.
+
+To launch a checkout from Cursor, use `node` and the absolute path to `dist/index.js` instead of `npx`.
 
 ### Tools
 

@@ -1,9 +1,22 @@
 {
   "name": "govee-fridge-mcp",
   "version": "1.0.0",
-  "private": true,
   "description": "MCP server that reads Govee thermometers through the official Govee cloud API.",
+  "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bgorkem/govee-fridge-mcp.git"
+  },
+  "homepage": "https://github.com/bgorkem/govee-fridge-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/bgorkem/govee-fridge-mcp/issues"
+  },
+  "keywords": ["govee", "mcp", "thermometer", "hygrometer"],
+  "files": ["dist", ".env.example"],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=22.13"
   },
